@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonidos del Paraguay - Podcast Musical</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #111111;
+            color: #cccccc;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('fondo_oscuro.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .main-title {
+            font-size: clamp(3rem, 8vw, 8rem);
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #999999 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #888888;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        .location-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            color: #eeeeee;
+        }
+
+        .episodes-section, .guests-section, .production-section, .equipment-section, .scenes-section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 80px;
+            color: #ffffff;
+        }
+
+        .episodes-grid {
+            display: grid;
+            gap: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .episode {
+            background: #1a1a1a;
+            padding: 60px 40px;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .episode:hover {
+            background: #222222;
+            transform: translateX(20px);
+        }
+
+        .episode:hover .episode-number {
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .episode-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .episode-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #444444;
+            transition: all 0.3s ease;
+            min-width: 100px;
+        }
+
+        .episode-meta {
+            flex: 1;
+        }
+
+        .episode-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .episode-description {
+            color: #888888;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .guest {
+            background: rgba(255,255,255,0.05);
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #dddddd;
+            margin-bottom: 25px;
+            border-left: 3px solid #F39C12;
+        }
+
+        .questions {
+            padding-left: 130px;
+        }
+
+        .questions-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888888;
+            margin-bottom: 15px;
+        }
+
+        .question-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-tag {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #bbbbbb;
+            transition: all 0.3s ease;
+        }
+
+        .question-tag:hover {
+            background: #F39C12;
+            color: #111111;
+            border-color: #F39C12;
+        }
+
+        .guests-section, .scenes-section {
+            background: #161616;
+        }
+
+        .guests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .guest-card {
+            background: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guest-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #F39C12 0%, #c87f0a 100%);
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .guest-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .guest-card:hover {
+            background: #222222;
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .guest-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .guest-role {
+            color: #888888;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .production-grid, .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .production-card, .equipment-item {
+            background: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            transition: all 0.3s ease;
+            position: relative;
+            border-radius: 8px;
+        }
+
+        .production-card:hover, .equipment-item:hover {
+            transform: translateY(-5px);
+            background: #222222;
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .production-card h3, .equipment-item h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .production-card p, .equipment-item ul {
+            color: #888888;
+            line-height: 1.6;
+            padding-left: 20px;
+        }
+        
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .scene-card {
+            border-radius: 12px;
+            overflow: hidden;
+            background: #1a1a1a;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .scene-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .scene-card h3 {
+            padding: 20px;
+            font-size: 1.5rem;
+            color: #ffffff;
+            background: #222222;
+        }
+
+        .floating-home-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            text-align: center;
+            line-height: 60px;
+            border-radius: 50%;
+            font-size: 24px;
+            text-decoration: none;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .floating-home-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .episode-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .questions {
+                padding-left: 0;
+            }
+            .episode {
+                padding: 40px 20px;
+            }
+            .guest-card, .production-card, .equipment-item {
+                padding: 30px 20px;
+            }
+            .guests-grid, .scenes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="main-title">Sonidos del Paraguay</h1>
+            <p class="subtitle">Una exploración profunda de la música y cultura paraguaya contemporánea</p>
+            <div class="location-badge">Orquesta Sinfónica Nacional • Asunción</div>
+        </header>
+
+        <section class="episodes-section">
+            <h2 class="section-title">Temporada 2025</h2>
+            <div class="episodes-grid">
+                <!-- Episodes remain the same -->
+                 <div class="episode">
+                    <div class="episode-header">
+                        <div class="episode-number">01</div>
+                        <div class="episode-meta">
+                            <h3 class="episode-title">Raíces y Tradición</h3>
+                            <p class="episode-description">
+                                Un análisis profundo de los cimientos musicales paraguayos. Desde las tradiciones ancestrales guaraníes hasta la síntesis cultural que define nuestra identidad sonora contemporánea.
+                            </p>
+                            <div class="guest">Con Ernesto Estigarribia • Director de Orquesta</div>
+                        </div>
+                    </div>
+                    <div class="questions">
+                        <div class="questions-title">Ejes de debate</div>
+                        <div class="question-list">
+                            <div class="question-tag">Preservación digital vs tradición oral</div>
+                            <div class="question-tag">Instituciones y memoria musical</div>
+                            <div class="question-tag">Fusión tradicional-contemporáneo</div>
+                            <div class="question-tag">Identidad sonora paraguaya</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="episode">
+                    <div class="episode-header">
+                        <div class="episode-number">02</div>
+                        <div class="episode-meta">
+                            <h3 class="episode-title">Dirección Orquestal</h3>
+                            <p class="episode-description">
+                                La complejidad del liderazgo musical en Paraguay. Formación, desarrollo profesional y los desafíos únicos de dirigir en un contexto cultural específico.
+                            </p>
+                            <div class="guest">Con Diego Sanchez Haase • Director de Orquesta</div>
+                        </div>
+                    </div>
+                    <div class="questions">
+                        <div class="questions-title">Ejes de debate</div>
+                        <div class="question-list">
+                            <div class="question-tag">Formación especializada local</div>
+                            <div class="question-tag">Intercambio internacional</div>
+                            <div class="question-tag">Repertorio y programación</div>
+                            <div class="question-tag">Nuevas generaciones</div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="episode">
+                    <div class="episode-header">
+                        <div class="episode-number">03</div>
+                        <div class="episode-meta">
+                            <h3 class="episode-title">Espacios y Producción</h3>
+                            <p class="episode-description">
+                                El ecosistema de espacios culturales paraguayos. Gestión, producción y la transformación de los teatros como centros de desarrollo artístico integral.
+                            </p>
+                            <div class="guest">Con Sergio Cuquejo • Productor Musical / Director Teatro Municipal</div>
+                        </div>
+                    </div>
+                    <div class="questions">
+                        <div class="questions-title">Ejes de debate</div>
+                        <div class="question-list">
+                            <div class="question-tag">Optimización de espacios existentes</div>
+                            <div class="question-tag">Accesibilidad cultural</div>
+                            <div class="question-tag">Modelos de gestión</div>
+                            <div class="question-tag">Tecnología en producción</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="guests-section">
+            <h2 class="section-title">Voces Principales</h2>
+            <div class="guests-grid">
+                <div class="guest-card">
+                    <div class="guest-name">Ernesto Estigarribia</div>
+                    <div class="guest-role">Director de Orquesta especializado en la fusión entre repertorio clásico internacional y tradiciones musicales paraguayas</div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-name">Diego Sanchez Haase</div>
+                    <div class="guest-role">Director de Orquesta y formador, experto en desarrollo de talentos locales y técnicas de dirección contemporánea</div>
+                </div>
+                <div class="guest-card">
+                    <div class="guest-name">Sergio Cuquejo</div>
+                    <div class="guest-role">Productor Musical y Director del Teatro Municipal, especialista en gestión cultural y desarrollo de espacios artísticos</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="production-section">
+            <h2 class="section-title">Producción</h2>
+            <div class="production-grid">
+                <div class="production-card">
+                    <h3><span>🎙</span> Formato</h3>
+                    <p>Conversaciones de 50-60 minutos. Audio de alta definición con grabación multipista desde la Sede Central de la OSN.</p>
+                </div>
+                <div class="production-card">
+                    <h3><span>🎯</span> Enfoque</h3>
+                    <p>Análisis profundo del ecosistema musical paraguayo, generando debate constructivo sobre políticas culturales y desarrollo artístico.</p>
+                </div>
+                <div class="production-card">
+                    <h3><span>📅</span> Timeline</h3>
+                    <p>6 episodios • Grabación quincenal • Lanzamiento mensual • Contenido adicional en plataformas digitales</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="equipment-section">
+            <h2 class="section-title">Equipos Necesarios</h2>
+            <div class="equipment-grid">
+                <div class="equipment-item">
+                    <h3>Audio</h3>
+                    <ul>
+                        <li>2 Micrófonos Shure SM7B</li>
+                        <li>2 Audífonos Sony MDR-7506</li>
+                        <li>1 Mezcladora de audio Rodecaster Pro II</li>
+                        <li>Software de grabación y edición</li>
+                    </ul>
+                </div>
+                <div class="equipment-item">
+                    <h3>Video</h3>
+                    <ul>
+                        <li>3 Cámaras Sony A7 IV</li>
+                        <li>3 Lentes Sony 24-70mm f/2.8 GM</li>
+                        <li>Trípodes y estabilizadores</li>
+                        <li>Software de edición de video</li>
+                    </ul>
+                </div>
+                <div class="equipment-item">
+                    <h3>Iluminación</h3>
+                    <ul>
+                        <li>2 Paneles de luz LED Aputure 120d</li>
+                        <li>Soportes de iluminación</li>
+                        <li>Modificadores de luz (softbox)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="scenes-section">
+            <h2 class="section-title">Modelos de Escena</h2>
+            <div class="scenes-grid">
+                <div class="scene-card">
+                    <h3>Fondo Claro</h3>
+                    <img src="fondo_claro.png" alt="Modelo de escena con fondo claro">
+                </div>
+                <div class="scene-card">
+                    <h3>Fondo Oscuro</h3>
+                    <img src="fondo_oscuro.png" alt="Modelo de escena con fondo oscuro">
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.episode, .guest-card, .production-card, .equipment-item, .scene-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+            observer.observe(el);
+        });
+    </script>
+    <a href="index.html" class="floating-home-button" title="Volver al inicio">🏠</a>
+</body>
+</html>
